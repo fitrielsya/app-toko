@@ -109,8 +109,13 @@ header {
 }
 
 @keyframes blink {
-    from { opacity: 0.4; }
-    to { opacity: 1; }
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .logout-btn {
@@ -127,13 +132,14 @@ header {
     align-items: center;
     gap: 0.5rem;
 }
+
 .logout-btn:hover {
     background: rgba(225, 29, 72, 0.15);
     color: #fff;
     border-color: #f43f5e;
 }
 
-/* Cards */
+/* Card */
 .card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -198,11 +204,12 @@ header {
 }
 
 .input-wrapper i {
-    color: #f97316; /* Orange color for icons to match image */
+    color: #f97316;
     font-size: 0.9rem;
 }
+
 .input-wrapper i.fa-sack-dollar {
-    color: #eab308; /* Yellow for money */
+    color: #eab308;
 }
 
 .input-wrapper input {
@@ -214,6 +221,7 @@ header {
     outline: none;
     font-size: 0.9rem;
 }
+
 .input-wrapper input::placeholder {
     color: var(--text-muted);
 }
@@ -265,6 +273,7 @@ header {
     box-shadow: 0 0 20px var(--accent-glow);
     transition: all 0.3s ease;
 }
+
 .btn-save:hover {
     box-shadow: 0 0 30px rgba(45, 212, 191, 0.6);
     transform: translateY(-2px);
@@ -283,6 +292,7 @@ header {
     width: 280px;
     transition: all 0.3s ease;
 }
+
 .search-wrapper:focus-within {
     border-color: var(--accent);
 }
@@ -300,6 +310,57 @@ header {
     color: var(--text-main);
     outline: none;
     font-size: 0.85rem;
+}
+
+/* Chart */
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1rem;
+}
+
+.chart-control {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.chart-control label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.chart-control select {
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.chart-control select:focus {
+    border-color: var(--accent);
+}
+
+.chart-note {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.chart-note b {
+    color: var(--accent);
 }
 
 /* Table */
@@ -362,7 +423,8 @@ tr:hover td {
     justify-content: center;
 }
 
-.btn-edit, .btn-delete {
+.btn-edit,
+.btn-delete {
     padding: 0.45rem 1.2rem;
     border-radius: 6px;
     font-size: 0.8rem;
@@ -377,6 +439,7 @@ tr:hover td {
     border: 1px solid rgba(252, 211, 77, 0.3);
     background-color: var(--btn-edit-bg);
 }
+
 .btn-edit:hover {
     background-color: rgba(252, 211, 77, 0.2);
     border-color: rgba(252, 211, 77, 0.6);
@@ -387,26 +450,10 @@ tr:hover td {
     border: 1px solid rgba(251, 113, 133, 0.3);
     background-color: var(--btn-delete-bg);
 }
+
 .btn-delete:hover {
     background-color: rgba(251, 113, 133, 0.2);
     border-color: rgba(251, 113, 133, 0.6);
-}
-
-@media (max-width: 768px) {
-    #itemForm {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .header-actions {
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 0.5rem;
-    }
-    .card-header.flex-between {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-    }
 }
 
 /* Pagination */
@@ -447,15 +494,71 @@ tr:hover td {
     color: #475569;
     border-color: #334155;
     cursor: not-allowed;
-    display: none; /* Hide when disabled to match screenshot */
+    display: none;
 }
 
-/* Position for Prev and Next */
 #nextBtn {
     position: absolute;
     right: 1rem;
 }
+
 #prevBtn {
     position: absolute;
     left: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 1.5rem 1rem;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    #itemForm {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .card-header.flex-between {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .search-wrapper {
+        width: 100%;
+    }
+
+    .chart-wrapper {
+        height: 300px;
+    }
+
+    .chart-control {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .chart-note {
+        grid-template-columns: 1fr;
+    }
+
+    .pagination-container {
+        gap: 1rem;
+    }
+
+    #nextBtn,
+    #prevBtn {
+        position: static;
+    }
 }
